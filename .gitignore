@@ -1,0 +1,23 @@
+# Obsidian workspace state (user-specific, not part of the template)
+.obsidian/workspace
+.obsidian/workspace.json
+.obsidian/cache
+.obsidian/plugins/*/data.json
+
+# User-generated daily notes (don't commit personal data)
+01 - Daily/20*/
+
+# Raw staging area (transient, personal)
+00 - Raw/*
+!00 - Raw/README.md
+!00 - Raw/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+*.swp
+*.swo
+.vscode/
