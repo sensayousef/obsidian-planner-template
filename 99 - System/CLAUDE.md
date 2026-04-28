@@ -90,6 +90,26 @@ See: `03 - Areas/Personal/Goals.md`
 
 ---
 
+## Career Goals
+
+- **Direction**: {{CAREER_PATH}} (e.g. entrepreneurship, engineering, design, academia)
+- **Short-term**: {{CAREER_SHORT_TERM_GOAL}}
+- **Long-term**: {{CAREER_LONG_TERM_VISION}}
+
+See: `03 - Areas/Career/Overview.md`
+
+---
+
+## Finance Profile
+
+- **Monthly income**: {{MONTHLY_INCOME}}
+- **Key spending categories**: {{SPENDING_CATEGORIES}}
+- **Savings target**: {{SAVINGS_TARGET}}
+
+See: `03 - Areas/Finance/Overview.md`
+
+---
+
 # Schedule System
 
 ## How to Generate Daily Schedule

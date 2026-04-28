@@ -139,6 +139,43 @@ Ask the user:
 
 ---
 
+## Section 6a — Finance
+*Writes to: `03 - Areas/Finance/Overview.md`, `99 - System/CLAUDE.md`*
+
+Ask the user:
+1. Do you want to track finances in this planner? (yes / no / basic)
+2. What is your approximate monthly income or allowance?
+3. What are your main spending categories? (e.g. food, rent, transport, subscriptions)
+4. Do you have a savings target per month?
+
+If **no**: skip the Finance section in CLAUDE.md, remove from vault.
+
+**Write:**
+- `{{MONTHLY_INCOME}}` → monthly income/allowance
+- `{{SPENDING_CATEGORIES}}` → comma-separated list
+- `{{SAVINGS_TARGET}}` → monthly savings goal (or "not set")
+- Populate `Finance/Overview.md` income and expenses tables
+
+---
+
+## Section 6b — Career Goals
+*Writes to: `03 - Areas/Career/Overview.md`, `99 - System/CLAUDE.md`*
+
+Ask the user:
+1. What is your current career direction? (e.g. entrepreneurship, software engineering, design, academia, undecided)
+2. What is your short-term career goal? (next 1-2 years)
+3. What is your long-term vision? (5+ years)
+
+If the user wants to skip: leave Career section with placeholder text.
+
+**Write:**
+- `{{CAREER_PATH}}` → direction
+- `{{CAREER_SHORT_TERM_GOAL}}` → short-term goal
+- `{{CAREER_LONG_TERM_VISION}}` → long-term vision
+- Populate `Career/Overview.md` with the user's answers
+
+---
+
 ## Section 7 — Hobbies & Goals
 *Writes to: `03 - Areas/Personal/Hobbies.md`, `03 - Areas/Personal/Goals.md`*
 
