@@ -16,17 +16,10 @@ const NAV_ITEMS: NavItem[] = [
   { to: "/daily", label: "Daily", icon: "today" },
   { to: "/calendar", label: "Calendar", icon: "calendar_month" },
   { to: "/journal", label: "Journal", icon: "menu_book" },
-  { to: "/projects", label: "Projects", icon: "tactic" },
-  { to: "/areas", label: "Areas", icon: "category" },
-  { to: "/workouts", label: "Workouts", icon: "fitness_center" },
-  { to: "/nutrition", label: "Nutrition", icon: "restaurant" },
-  { to: "/courses", label: "Courses", icon: "school" },
-  { to: "/knowledge", label: "Knowledge", icon: "database" },
   { to: "/inbox", label: "Inbox", icon: "inbox", dividerBefore: true },
   { to: "/weekly-review", label: "Weekly Rev.", icon: "history" },
   { to: "/ai-chat", label: "AI Chat", icon: "smart_toy" },
-  { to: "/templates", label: "Templates", icon: "description", dividerBefore: true },
-  { to: "/archive", label: "Archive", icon: "archive" },
+  { to: "/archive", label: "Archive", icon: "archive", dividerBefore: true },
   { to: "/settings", label: "Settings", icon: "settings" },
 ];
 

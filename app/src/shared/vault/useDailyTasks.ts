@@ -48,9 +48,9 @@ export function useDailyTasks(date: Date) {
     let raw = "";
     try { raw = await readVaultFile(filePath); } catch { /* new file */ }
     const { meta, body } = parseFrontmatter(raw);
-    const { journalText, tasksSection } = extractSections(body);
+    const { journalText, tasksSection, habitsSection } = extractSections(body);
     const newTasksSection = transform(tasksSection);
-    const newBody = joinSections(journalText, newTasksSection);
+    const newBody = joinSections(journalText, newTasksSection, habitsSection);
     const fullMeta = Object.keys(meta).length > 0
       ? meta
       : { type: "journal", date: isoDate, mood: "", energy: "", private: false };

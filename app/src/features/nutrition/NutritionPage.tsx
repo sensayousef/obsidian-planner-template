@@ -1,4 +1,5 @@
-import { PlaceholderPage } from "../../shared/ui/PlaceholderPage";
+import { NutritionList } from "./NutritionList";
+
 export function NutritionPage() {
-  return <PlaceholderPage title="Nutrition" description="Track daily macros, log meals, and browse your recipe notes." icon="restaurant" sprint="Sprint 8" />;
+  return <NutritionList />;
 }

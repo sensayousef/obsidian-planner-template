@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { MaterialIcon } from "../../shared/ui/MaterialIcon";
 import { useJournalEntry } from "../../shared/vault/useJournalEntry";
 import { useDailyTasks } from "../../shared/vault/useDailyTasks";
-import { toISODate, formatShortLabel, addDays } from "../../shared/lib/dates";
+import { toISODate, formatShortLabel, addDays, fromISODate } from "../../shared/lib/dates";
+import { HabitsSection } from "./HabitsSection";
 
 // ── Tasks section ─────────────────────────────────────────────────────────────
 
@@ -138,9 +140,15 @@ function TasksSection({ date }: { date: Date }) {
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export function DailyPage() {
-  const [currentDate, setCurrentDate] = useState(() => new Date());
+  const [searchParams] = useSearchParams();
+  const [currentDate, setCurrentDate] = useState(() => {
+    const dateParam = searchParams.get("date");
+    return dateParam ? fromISODate(dateParam) : new Date();
+  });
   const { state, dateStr } = useJournalEntry(currentDate);
-  const todayFlag = dateStr === toISODate(new Date());
+  const todayStr = toISODate(new Date());
+  const todayFlag = dateStr === todayStr;
+  const isFuture = dateStr > todayStr;
 
   function stepDate(delta: number) {
     setCurrentDate((d) => addDays(d, delta));
@@ -168,14 +176,12 @@ export function DailyPage() {
             <h2 className="font-bold tracking-tight" style={{ fontSize: 22, lineHeight: 1.3 }}>
               {todayFlag ? `Today, ${formatShortLabel(currentDate)}` : formatShortLabel(currentDate)}
             </h2>
-            {!todayFlag && (
-              <button
-                onClick={() => stepDate(1)}
-                className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest text-on-surface-variant transition-colors"
-              >
-                <MaterialIcon name="chevron_right" size={20} />
-              </button>
-            )}
+            <button
+              onClick={() => stepDate(1)}
+              className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-highest text-on-surface-variant transition-colors"
+            >
+              <MaterialIcon name="chevron_right" size={20} />
+            </button>
           </div>
 
           <div className="flex items-center gap-3">
@@ -208,6 +214,9 @@ export function DailyPage() {
           <>
             {/* Tasks section — always visible when vault connected */}
             <TasksSection date={currentDate} />
+
+            {/* Habits section */}
+            <HabitsSection date={currentDate} />
 
             {/* Journal entry section */}
             {state.status === "loading" ? (
@@ -246,7 +255,11 @@ export function DailyPage() {
               <div className="flex flex-col items-center justify-center gap-2 py-8 text-on-surface-variant border border-dashed border-outline-variant rounded-xl">
                 <MaterialIcon name="edit_note" size={28} className="opacity-40" />
                 <p style={{ fontSize: 13 }}>
-                  {todayFlag ? "No journal entry yet — head to Journal to write one." : "No entry for this day."}
+                  {isFuture
+                    ? "Nothing planned yet — ask the AI to plan this day."
+                    : todayFlag
+                    ? "No journal entry yet — head to Journal to write one."
+                    : "No entry for this day."}
                 </p>
               </div>
             )}

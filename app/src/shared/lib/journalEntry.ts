@@ -25,13 +25,14 @@ export function markdownToJournalEntry(raw: string): JournalEntry {
 }
 
 /**
- * Serialises a JournalEntry back to markdown. Pass `existingTasksSection`
- * (read from the current file before saving) so tasks are preserved.
+ * Serialises a JournalEntry back to markdown. Pass existing tasks/habits
+ * sections (read from the current file before saving) so they are preserved.
  */
 export function journalEntryToMarkdown(
   entry: JournalEntry,
   isoDate: string,
-  existingTasksSection = ""
+  existingTasksSection = "",
+  existingHabitsSection = ""
 ): string {
   return composeFrontmatter(
     {
@@ -41,6 +42,6 @@ export function journalEntryToMarkdown(
       energy: entry.energy ?? "",
       private: entry.isPrivate,
     },
-    joinSections(entry.body, existingTasksSection)
+    joinSections(entry.body, existingTasksSection, existingHabitsSection)
   );
 }

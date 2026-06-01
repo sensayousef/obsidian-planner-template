@@ -1,65 +1,35 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MaterialIcon } from "../../shared/ui/MaterialIcon";
+import { useCalendarMonth, type DayInfo } from "./useCalendarMonth";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-type DotColor = "primary" | "secondary" | "tertiary" | "error";
+const MOOD_TINTS: Record<number, string> = {
+  1: "oklch(82% 0.10 25 / 0.25)",
+  2: "oklch(84% 0.09 55 / 0.25)",
+  3: "oklch(87% 0.07 90 / 0.25)",
+  4: "oklch(83% 0.09 140 / 0.25)",
+  5: "oklch(80% 0.11 158 / 0.25)",
+};
 
-interface DayData {
-  hasDots?: DotColor[];
-  hasJournal?: boolean;
+function moodTint(mood: number | null): string | undefined {
+  return mood !== null ? MOOD_TINTS[mood] : undefined;
 }
 
-const DEMO_DAY_DATA: Record<number, DayData> = {
-  2: { hasDots: ["secondary"], hasJournal: true },
-  3: { hasDots: ["primary", "tertiary"] },
-  4: { hasDots: ["primary", "primary", "error"] },
-  6: { hasDots: ["primary"] },
-  8: { hasDots: ["primary"] },
-  9: { hasJournal: true },
-  10: { hasDots: ["primary", "primary"] },
-  11: { hasDots: ["primary", "tertiary"], hasJournal: true },
-  15: { hasJournal: true },
-  16: { hasDots: ["primary"] },
-};
+function dayTooltip(info: DayInfo): string {
+  const parts: string[] = [];
+  if (info.mood !== null) parts.push(`Mood: ${info.mood}/5`);
+  if (info.energy !== null) parts.push(`Energy: ${info.energy}/5`);
+  if (info.taskCount > 0) parts.push(`Tasks: ${info.taskCount}`);
+  if (info.habitCount > 0) parts.push(`Habits: ${info.habitCount}`);
+  return parts.join(" · ");
+}
 
-const DOT_COLORS: Record<DotColor, string> = {
-  primary: "bg-primary",
-  secondary: "bg-secondary-container",
-  tertiary: "bg-tertiary-container",
-  error: "bg-error",
-};
-
-function getMonthData(year: number, month: number) {
+function getMonthGrid(year: number, month: number) {
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const prevMonthDays = new Date(year, month, 0).getDate();
-  return { firstDay, daysInMonth, prevMonthDays };
-}
-
-export function CalendarPage() {
-  const today = new Date();
-  const [year, setYear] = useState(today.getFullYear());
-  const [month, setMonth] = useState(today.getMonth());
-  const navigate = useNavigate();
-
-  const { firstDay, daysInMonth, prevMonthDays } = getMonthData(year, month);
-
-  const monthName = new Date(year, month).toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-  });
-
-  const prevMonthFn = () => {
-    if (month === 0) { setMonth(11); setYear(y => y - 1); }
-    else setMonth(m => m - 1);
-  };
-  const nextMonthFn = () => {
-    if (month === 11) { setMonth(0); setYear(y => y + 1); }
-    else setMonth(m => m + 1);
-  };
-
   const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
 
   const cells: Array<{ day: number; type: "prev" | "current" | "next" }> = [];
@@ -72,9 +42,48 @@ export function CalendarPage() {
   while (cells.length < totalCells) {
     cells.push({ day: cells.length - firstDay - daysInMonth + 1, type: "next" });
   }
+  return cells;
+}
+
+export function CalendarPage() {
+  const today = new Date();
+  const [year, setYear] = useState(today.getFullYear());
+  const [month, setMonth] = useState(today.getMonth());
+  const navigate = useNavigate();
+
+  const dayMap = useCalendarMonth(year, month);
+
+  const monthName = new Date(year, month).toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+  });
+
+  const prevMonth = () => {
+    if (month === 0) { setMonth(11); setYear(y => y - 1); }
+    else setMonth(m => m - 1);
+  };
+  const nextMonth = () => {
+    if (month === 11) { setMonth(0); setYear(y => y + 1); }
+    else setMonth(m => m + 1);
+  };
+  const goToday = () => {
+    setYear(today.getFullYear());
+    setMonth(today.getMonth());
+  };
+
+  const cells = getMonthGrid(year, month);
 
   const isToday = (d: number) =>
     d === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+
+  const isoForDay = (d: number) => {
+    const m = String(month + 1).padStart(2, "0");
+    const day = String(d).padStart(2, "0");
+    return `${year}-${m}-${day}`;
+  };
+
+  const isCurrentMonth =
+    year === today.getFullYear() && month === today.getMonth();
 
   return (
     <div className="bg-background min-h-full" style={{ padding: 24 }}>
@@ -90,14 +99,22 @@ export function CalendarPage() {
             </p>
           </div>
           <div className="flex items-center gap-1">
+            {!isCurrentMonth && (
+              <button
+                onClick={goToday}
+                className="px-3 h-8 flex items-center text-sm font-medium rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors mr-1"
+              >
+                Today
+              </button>
+            )}
             <button
-              onClick={prevMonthFn}
+              onClick={prevMonth}
               className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors"
             >
               <MaterialIcon name="chevron_left" size={20} />
             </button>
             <button
-              onClick={nextMonthFn}
+              onClick={nextMonth}
               className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors"
             >
               <MaterialIcon name="chevron_right" size={20} />
@@ -123,24 +140,30 @@ export function CalendarPage() {
           {/* Day cells */}
           <div className="grid grid-cols-7">
             {cells.map((cell, idx) => {
-              const dayData = cell.type === "current" ? DEMO_DAY_DATA[cell.day] : undefined;
               const isCurrent = cell.type === "current";
+              const iso = isCurrent ? isoForDay(cell.day) : "";
+              const info = isCurrent ? dayMap.get(iso) : undefined;
               const todayCell = isToday(cell.day) && isCurrent;
               const isLastRow = idx >= cells.length - 7;
               const isLastCol = (idx + 1) % 7 === 0;
+              const bgColor = info ? moodTint(info.mood) : undefined;
+              const tooltip = info ? dayTooltip(info) : undefined;
 
               return (
                 <div
                   key={idx}
-                  onClick={() => isCurrent && navigate("/daily")}
+                  title={tooltip}
+                  onClick={() => isCurrent && navigate(`/daily?date=${iso}`)}
                   className={[
                     "relative flex flex-col p-2 transition-colors",
                     !isLastRow ? "border-b border-outline-variant/30" : "",
                     !isLastCol ? "border-r border-outline-variant/30" : "",
-                    isCurrent ? "cursor-pointer hover:bg-surface-container-low" : "bg-surface-container-lowest/50 cursor-default",
+                    isCurrent
+                      ? "cursor-pointer hover:bg-surface-container-low"
+                      : "bg-surface-container-lowest/50 cursor-default",
                     todayCell ? "ring-2 ring-inset ring-primary" : "",
                   ].filter(Boolean).join(" ")}
-                  style={{ minHeight: "6rem" }}
+                  style={{ minHeight: "6rem", backgroundColor: bgColor }}
                 >
                   {/* Day number */}
                   {todayCell ? (
@@ -159,28 +182,47 @@ export function CalendarPage() {
                     </span>
                   )}
 
-                  {/* Journal icon */}
-                  {dayData?.hasJournal && (
-                    <span
-                      className="material-symbols-outlined text-outline absolute top-2 right-2"
-                      style={{ fontSize: 14 }}
-                    >
-                      menu_book
-                    </span>
-                  )}
-
-                  {/* Event dots */}
-                  {dayData?.hasDots && (
+                  {/* Note indicator dot */}
+                  {info?.hasNote && (
                     <div className="flex gap-1 mt-auto pt-1">
-                      {dayData.hasDots.map((color, i) => (
-                        <span key={i} className={`w-1.5 h-1.5 rounded-full ${DOT_COLORS[color]}`} />
-                      ))}
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      {info.taskCount > 0 && (
+                        <span
+                          className="text-on-surface-variant leading-none"
+                          style={{ fontSize: 10 }}
+                        >
+                          {info.taskCount}t
+                        </span>
+                      )}
+                      {info.habitCount > 0 && (
+                        <span
+                          className="text-on-surface-variant leading-none"
+                          style={{ fontSize: 10 }}
+                        >
+                          {info.habitCount}h
+                        </span>
+                      )}
                     </div>
                   )}
                 </div>
               );
             })}
           </div>
+        </div>
+
+        {/* Legend */}
+        <div className="flex items-center gap-4 mt-4" style={{ fontSize: 12 }}>
+          <span className="text-on-surface-variant">Mood tint:</span>
+          {[1, 2, 3, 4, 5].map((m) => (
+            <span key={m} className="flex items-center gap-1">
+              <span
+                className="w-3 h-3 rounded-sm border border-outline-variant/40"
+                style={{ backgroundColor: MOOD_TINTS[m] }}
+              />
+              <span className="text-on-surface-variant">{m}</span>
+            </span>
+          ))}
+          <span className="text-on-surface-variant ml-2">· = journal entry</span>
         </div>
       </div>
     </div>

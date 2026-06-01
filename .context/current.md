@@ -1,7 +1,7 @@
 # Current Project State
 
-**Last updated:** 2026-05-26  
-**Active sprint:** Sprint 5 — AI stack + Weekly Review  
+**Last updated:** 2026-06-01  
+**Active sprint:** Sprint 8 — AI Flow and Planning  
 **Phase:** Feature development
 
 ## What this project is
@@ -85,8 +85,24 @@ App code lives in the `app/` subfolder.
 ## Sprint 5 — AI + Weekly Review (planned)
 See `tasks/sprints/sprint-05-ai-and-weekly-review.md`. Goal: stabilise AI across all three providers, ship AI Chat persistence, then build the real Weekly Review page on top of the working compression pipeline.
 
+## Sprint 6 — AI Tool Use + Core Features (complete 2026-05-28)
+
+- AI tool use: `add_task` Tauri command + Anthropic multi-turn tool call flow
+- `toolSchemas.ts` — Anthropic tool definitions
+- `useAiTools.ts` — executor hook (single responsibility)
+- `useSendMessage` — detects `tool_use` blocks, executes, sends `tool_result` back
+- Action chip in `ChatMessageItem` — user sees every AI write
+- Guard: `add_task` validates path stays inside `01 - Daily/`
+- `rename_vault_file` Tauri command (used by Inbox move actions)
+- Onboarding wizard (4 steps: welcome → vault → API key → done) with route guard
+- Inbox page — raw notes list, new capture modal, move-to-folder menu
+- Workouts page — connected to `06 - Workouts/` vault folder (real data)
+- Nutrition page — connected to `07 - Nutrition/` vault folder (real data)
+- New vault folders: `06 - Workouts/`, `07 - Nutrition/`
+
 ## Later sprints
-- Onboarding flow: first-run wizard for vault path + API key setup
-- Inbox / quick-capture: save ideas and tasks to `00 - Raw/` without leaving the app
-- Workout vault integration: connect Workouts page to real vault data
-- AI tool use / function calling: Gemini function calling so AI can actively read/write vault
+
+- Sprint 7: Claude CLI subscription path (spawn `claude` subprocess)
+- Sprint 8: AI flow — on-demand context read tool, consent-gated capture, Goals file, two-phase Weekly Review → Plan Ahead (from the 2026-06-01 flow-design brainstorm)
+- Sprint 9: UI consolidation (pushed from Sprint 8) — collapse nav, VaultBrowser, Today page
+- Sprint 10: Hermes AI agent (pushed from Sprint 9) — research required first

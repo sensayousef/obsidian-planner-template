@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { useAppStore } from "../lib/store";
 import { writeVaultFile } from "../services/vaultService";
+import { VAULT_FOLDERS } from "./folders";
 
 export type NoteFolder = "knowledge" | "projects";
 
@@ -12,8 +13,8 @@ export interface CreateNoteOpts {
 }
 
 const FOLDER_MAP: Record<NoteFolder, string> = {
-  knowledge: "04 - Knowledge",
-  projects: "02 - Projects",
+  knowledge: VAULT_FOLDERS.knowledge,
+  projects: VAULT_FOLDERS.projects,
 };
 
 function slugify(title: string): string {

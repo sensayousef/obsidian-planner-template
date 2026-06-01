@@ -1,6 +1,6 @@
 # Sprint 5 — AI Stack + Weekly Review
 
-**Status:** Planned
+**Status:** In Progress (started 2026-05-26)
 **Goal:** Concentrate all AI work into one focused sprint, then build the Weekly Review feature (which depends on the AI compression pipeline).
 
 ---
@@ -32,6 +32,12 @@ User direction (2026-05-25): AI debugging is high-risk and time-consuming. Isola
 | 12 | Week navigation: previous / next week | |
 | 13 | "Compress with AI" button — disabled with tooltip when no API key | Depends on item 1 |
 | 14 | Render compressed summary in scrollable container; persist to `99 - System/ai-memory/YYYY-Www.md` | |
+
+### Bugfixes & improvements (added 2026-05-26)
+| # | Task | Notes |
+|---|------|-------|
+| 15 | AI Chat — conversation survives tab switching | Move messages to zustand in-memory store so unmount/remount doesn't erase them |
+| 16 | AI system prompt — shift from summarizer to proactive planner | Suggest new tasks, plan next week, treat journal as read-only context about the user — not content to echo back |
 
 ## Out of scope
 - Function calling / AI tool use (later sprint)

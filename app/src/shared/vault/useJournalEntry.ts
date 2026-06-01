@@ -42,22 +42,20 @@ export function useJournalEntry(date: Date) {
   const save = useCallback(
     async (entry: JournalEntry): Promise<void> => {
       if (!vaultPath || !filePath) throw new Error("No vault connected");
-      // Preserve the tasks section so saving journal text never wipes tasks.
+      // Preserve tasks and habits so saving journal text never wipes them.
       let existingTasksSection = "";
+      let existingHabitsSection = "";
       try {
         const currentRaw = await readVaultFile(filePath);
         const { body } = parseFrontmatter(currentRaw);
-        existingTasksSection = extractSections(body).tasksSection;
-      } catch { /* new file — no tasks yet */ }
-      const content = journalEntryToMarkdown(entry, isoDate, existingTasksSection);
+        const sections = extractSections(body);
+        existingTasksSection = sections.tasksSection;
+        existingHabitsSection = sections.habitsSection;
+      } catch { /* new file */ }
+      const content = journalEntryToMarkdown(entry, isoDate, existingTasksSection, existingHabitsSection);
       await writeVaultFile(filePath, content, vaultPath);
-      // Re-read from disk so state reflects exactly what was persisted.
-      try {
-        const raw = await readVaultFile(filePath);
-        setState({ status: "ready", entry: markdownToJournalEntry(raw), forDate: isoDate });
-      } catch {
-        setState({ status: "ready", entry, forDate: isoDate });
-      }
+      // Trust what we wrote — no need to re-read from disk.
+      setState({ status: "ready", entry, forDate: isoDate });
     },
     [vaultPath, filePath, isoDate]
   );

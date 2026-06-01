@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node '/c/Users/sensa/Downloads/Projects/Planner Template Mobile App/app/node_modules/typescript/bin/tsc' --noEmit)"
+    ]
+  }
+}

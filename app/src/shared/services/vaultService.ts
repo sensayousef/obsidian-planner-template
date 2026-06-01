@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useAppStore } from "../lib/store";
+import { VAULT_FOLDERS } from "../vault/folders";
 
 
 export interface ImportProgress {
@@ -39,8 +40,17 @@ export async function importVault(
   return count;
 }
 
+export async function renameVaultFile(
+  oldPath: string,
+  newPath: string,
+  vaultPath: string
+): Promise<void> {
+  await invoke("rename_vault_file", { oldPath, newPath, vaultPath });
+  useAppStore.getState().bumpVaultVersion();
+}
+
 export function journalFilePath(vaultPath: string, isoDate: string): string {
-  return `${vaultPath}/01 - Daily/${isoDate}.md`;
+  return `${vaultPath}/${VAULT_FOLDERS.daily}/${isoDate}.md`;
 }
 
 /** One-shot helper used outside React — reads vault path from store. */

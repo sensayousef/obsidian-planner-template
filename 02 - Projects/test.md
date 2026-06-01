@@ -1,7 +1,7 @@
 ---
 type: project
 title: test
-status: active
+status: done
 ---
 
 hello 

@@ -5,8 +5,9 @@
 
 | Sprint | File | Goal |
 |--------|------|------|
-| 5 (planned) | `tasks/sprints/sprint-05-ai-and-weekly-review.md` | All AI work + Weekly Review (kept together — Weekly Review depends on AI compression) |
-| 6 (planned) | `tasks/sprints/sprint-06-claude-cli-integration.md` | Claude CLI subscription integration — spawn `claude` subprocess, user-consented API key fallback |
+| 8 (planned) | `tasks/sprints/sprint-08-ai-flow-and-planning.md` | AI flow — on-demand context read tool, consent-gated capture, Goals file, two-phase Weekly Review → Plan Ahead |
+| 9 (planned) | `tasks/sprints/sprint-09-ui-consolidation.md` | Collapse 16 sidebar routes into ~10, extract VaultBrowser, merge Daily+Journal into Today page |
+| 10 (research required) | `tasks/sprints/sprint-10-hermes-ai-agent.md` | Hermes AI agent integration — research phase must complete before any implementation |
 
 ---
 

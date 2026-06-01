@@ -1,6 +1,10 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { invoke } from "@tauri-apps/api/core";
+import { useAppStore } from "./shared/lib/store";
 import { AppShell } from "./shared/ui/AppShell";
+import { OnboardingPage } from "./features/onboarding/OnboardingPage";
 import { DashboardPage } from "./features/dashboard/DashboardPage";
 import { DailyPage } from "./features/daily/DailyPage";
 import { CalendarPage } from "./features/calendar/CalendarPage";
@@ -24,12 +28,52 @@ const queryClient = new QueryClient({
   },
 });
 
+function OnboardingGuard({ children }: { children: React.ReactNode }) {
+  const onboardingComplete = useAppStore((s) => s.settings.onboardingComplete);
+  const location = useLocation();
+
+  if (!onboardingComplete && location.pathname !== "/onboarding") {
+    return <Navigate to="/onboarding" replace />;
+  }
+
+  return <>{children}</>;
+}
+
+function DailyNotesEnsurer() {
+  const vaultPath = useAppStore((s) => s.settings.vaultPath);
+  const onboardingComplete = useAppStore((s) => s.settings.onboardingComplete);
+
+  useEffect(() => {
+    if (!vaultPath || !onboardingComplete) return;
+    invoke("ensure_daily_notes", { vaultPath, daysAhead: 30 }).catch(() => {});
+  }, [vaultPath, onboardingComplete]);
+
+  return null;
+}
+
 export default function App() {
+  useEffect(() => {
+    const el = document.getElementById("ls-root");
+    if (!el) return;
+    el.style.transition = "opacity 0.3s ease";
+    el.style.opacity = "0";
+    const t = setTimeout(() => el.remove(), 320);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
+      <DailyNotesEnsurer />
       <BrowserRouter>
         <Routes>
-          <Route element={<AppShell />}>
+          <Route path="/onboarding" element={<OnboardingPage />} />
+          <Route
+            element={
+              <OnboardingGuard>
+                <AppShell />
+              </OnboardingGuard>
+            }
+          >
             <Route index element={<DashboardPage />} />
             <Route path="daily" element={<DailyPage />} />
             <Route path="calendar" element={<CalendarPage />} />

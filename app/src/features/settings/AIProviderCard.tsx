@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAppStore, type AIProvider } from "../../shared/lib/store";
 import { MaterialIcon } from "../../shared/ui/MaterialIcon";
 import { cn } from "../../shared/lib/utils";
+import { callAI } from "../../shared/ai/aiService";
 
 interface ProviderConfig {
   id: AIProvider;
@@ -40,9 +41,19 @@ export function AIProviderCard({ provider, isActive, onSelect }: Props) {
   const handleTest = async () => {
     setTesting(true);
     setTestResult(null);
-    await new Promise((r) => setTimeout(r, 1200));
-    setTestResult("ok");
-    setTesting(false);
+    try {
+      await callAI(
+        provider.id,
+        key.trim(),
+        [{ id: "ping", role: "user", content: "Reply with one word: ok", createdAt: Date.now() }],
+        "You are a connection test. Reply with one word only."
+      );
+      setTestResult("ok");
+    } catch {
+      setTestResult("fail");
+    } finally {
+      setTesting(false);
+    }
   };
 
   return (

@@ -1,5 +1,6 @@
 import { useAppStore, type AIProvider } from "../../shared/lib/store";
 import { AIProviderCard } from "./AIProviderCard";
+import { SubscriptionModeSection } from "./SubscriptionModeSection";
 
 interface ProviderConfig {
   id: AIProvider;
@@ -41,22 +42,30 @@ const PROVIDERS: ProviderConfig[] = [
 
 export function AIProviderSection() {
   const { settings, updateSettings } = useAppStore();
+  const showApiKeyCards = settings.aiMode !== "subscription";
+
   return (
-    <section className="mb-8">
-      <h2 className="font-semibold mb-1" style={{ fontSize: 14 }}>AI Provider</h2>
-      <p className="text-on-surface-variant mb-3" style={{ fontSize: 12 }}>
-        Choose which AI powers your planner. You can switch at any time.
-      </p>
-      <div className="space-y-3">
-        {PROVIDERS.map((p) => (
-          <AIProviderCard
-            key={p.id}
-            provider={p}
-            isActive={settings.activeProvider === p.id}
-            onSelect={() => updateSettings({ activeProvider: p.id })}
-          />
-        ))}
-      </div>
-    </section>
+    <>
+      <SubscriptionModeSection />
+
+      {showApiKeyCards && (
+        <section className="mb-8">
+          <h2 className="font-semibold mb-1" style={{ fontSize: 14 }}>API Key Provider</h2>
+          <p className="text-on-surface-variant mb-3" style={{ fontSize: 12 }}>
+            Used when AI mode is "API key only" or as a fallback in "Auto" mode.
+          </p>
+          <div className="space-y-3">
+            {PROVIDERS.map((p) => (
+              <AIProviderCard
+                key={p.id}
+                provider={p}
+                isActive={settings.activeProvider === p.id}
+                onSelect={() => updateSettings({ activeProvider: p.id })}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+    </>
   );
 }
