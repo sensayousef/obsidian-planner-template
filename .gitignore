@@ -4,8 +4,12 @@
 .obsidian/cache
 .obsidian/plugins/*/data.json
 
-# User-generated daily notes (don't commit personal data)
-01 - Daily/20*/
+# User-generated daily notes (don't commit personal data) — but keep the
+# year/month/week folder skeleton (.gitkeep) so the YYYY/MM - Month/Wxx/
+# filing structure ships with the template. Any actual note content stays local.
+01 - Daily/20*/**
+!01 - Daily/20*/**/
+!01 - Daily/20*/**/.gitkeep
 
 # Raw staging area (transient, personal)
 00 - Raw/*
