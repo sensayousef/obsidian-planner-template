@@ -1,0 +1,51 @@
+[
+  {
+    "id": "h1780045364424",
+    "name": "Quran Reading",
+    "schedule": {
+      "type": "daily"
+    },
+    "createdAt": "2026-05-29",
+    "archived": false
+  },
+  {
+    "id": "h1780049004355",
+    "name": "All 5 prayers",
+    "schedule": {
+      "type": "daily"
+    },
+    "createdAt": "2026-05-29",
+    "archived": false
+  },
+  {
+    "id": "h1780049027509",
+    "name": "Jogging",
+    "schedule": {
+      "type": "specific-days",
+      "days": [
+        1,
+        6
+      ]
+    },
+    "createdAt": "2026-05-29",
+    "archived": false
+  },
+  {
+    "id": "h1780049051603",
+    "name": "Morning Routine",
+    "schedule": {
+      "type": "daily"
+    },
+    "createdAt": "2026-05-29",
+    "archived": false
+  },
+  {
+    "id": "h1780050059076",
+    "name": "Creatine",
+    "schedule": {
+      "type": "daily"
+    },
+    "createdAt": "2026-05-29",
+    "archived": false
+  }
+]
